@@ -6,15 +6,10 @@ import java.sql.SQLException;
 
 /**
  * Reúne los datos de conexión a MySQL y entrega conexiones.
- * Ninguna otra clase del proyecto contiene estos datos.
+ * Esta conexion es unica.
  */
 public class ConexionVF {
 
-    // =====================================================================
-    // Cambia estos tres valores por los de tu MySQL (aquí la clave es la misma del ejemplo ServicioTecnico: system).
-    //   URL: jdbc:mysql://<servidor>:<puerto>/<base_de_datos>
-    // La base se llama valhallafit (la crea el script scripts/valhallafit_mysql.sql).
-    // =====================================================================
     private static final String URL = "jdbc:mysql://localhost:3306/valhallafit";
     private static final String USUARIO = "root";
     private static final String CLAVE = "system";
@@ -23,14 +18,13 @@ public class ConexionVF {
     }
 
     /**
-     * @return una conexión abierta a la base de datos. Quien la utiliza debe cerrarla.
-     * @throws SQLException si no es posible conectarse.
+     * @return la conexión abierta a la base de datos.
+     * @throws SQLException si no se pudo conectar de manera correcta.
      */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
-    /** Prueba rápida: ejecuta esta clase para comprobar que la conexión se abre. */
     public static void main(String[] args) {
         try (Connection con = getConnection()) {
             System.out.println("Conexión establecida con " + con.getMetaData().getURL());
