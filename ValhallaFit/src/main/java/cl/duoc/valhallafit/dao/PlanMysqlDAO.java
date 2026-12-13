@@ -21,14 +21,14 @@ import java.util.Optional;
  * Implementación del DAO de planes sobre MySQL.
  * <ul>
  *   <li>Todas las sentencias son parametrizadas (un ? por cada valor).</li>
- *   <li>La conexión y los demás recursos se cierran con try-with-resources, incluso si hay error.</li>
- *   <li>Si la base de datos falla, se lanza PersistenciaException indicando la operación.</li>
- *   <li>En las escrituras se verifica la cantidad de filas afectadas.</li>
+ *   <li>La conexión y los demás recursos se cierran con un try-with-resources</li>
+ *   <li>Si la base de datos falla, se lanza PersistenciaException indicando la operación</li>
+ *   <li>En las escrituras se verifica la cantidad de filas afectadas</li>
  * </ul>
  */
 public class PlanMysqlDAO implements PlanDAO {
 
-    // Identificadores de la tabla tipo_plan
+
     private static final int ID_TIPO_LIBRE = 1;
     private static final int ID_TIPO_CLASES = 2;
 

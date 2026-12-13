@@ -10,7 +10,7 @@ import java.util.Optional;
  */
 public interface SocioDAO {
 
-    /** @return todos los socios registrados, ordenados por nombre. */
+    /** @return todos los socios registrados, ordenados por nombre */
     List<Socio> obtenerTodos() throws PersistenciaException;
 
     /** @return el socio con ese RUT, o vacío si no existe. */

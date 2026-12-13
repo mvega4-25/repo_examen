@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Contrato de acceso a datos de los planes (patrón DAO).
- * Si una operación no puede completarse, lanza PersistenciaException con un mensaje
+ * Contrato para acceder a datos de los planes.
+ * Si una operación no puede completarse, se lanza PersistenciaException con un mensaje
  * que indica qué operación falló.
  */
 public interface PlanDAO {
@@ -21,15 +21,15 @@ public interface PlanDAO {
     /** Guarda un plan nuevo con todos sus datos, incluidos los propios de su tipo. */
     void insertar(Plan plan) throws PersistenciaException;
 
-    /** Modifica el plan que tiene el mismo código. El código y el tipo no cambian. */
+    /** Modifica el plan que tiene el mismo código (el código y el tipo no cambian) */
     void actualizar(Plan plan) throws PersistenciaException;
 
     /** Elimina el plan con el código indicado. */
     void eliminar(String codigo) throws PersistenciaException;
 
-    /** @return cantidad de planes que tiene un socio (regla R2). */
+    /** @return cantidad de planes que tiene un socio */
     int contarPorSocio(String rutSocio) throws PersistenciaException;
 
-    /** @return cantidad de planes de un tipo que no están finalizados (regla R3). */
+    /** @return cantidad de planes de un tipo que no están finalizados */
     int contarNoFinalizadosPorTipo(String tipo) throws PersistenciaException;
 }

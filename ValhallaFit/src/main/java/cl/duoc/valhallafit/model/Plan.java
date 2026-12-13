@@ -5,13 +5,12 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Plan contratado por un socio (elemento principal del negocio, C1).
+ * Plan contratado por un socio (elemento principal del negocio)
  * <p>
  * Datos comunes: código, fecha de inicio, duración en meses, estado y socio.
  * Cada tipo de plan (PlanLibre, PlanClases) agrega sus datos propios y calcula
- * el valor mensual con su propia regla (C2, polimorfismo).
+ * el valor mensual con su propia regla (aca se aplica polimorfismo).
  * <p>
- * El código (C5) se valida al crear el plan y no tiene método set: no se puede modificar.
  */
 public abstract class Plan {
 
@@ -19,7 +18,6 @@ public abstract class Plan {
     public static final int DURACION_MAXIMA = 12;
     public static final int DIAS_MAXIMOS_ANTICIPACION = 30;
 
-    // Estados posibles de un plan, en orden (el id en la base de datos es la posición + 1)
     public static final String PENDIENTE_DE_PAGO = "Pendiente de pago";
     public static final String ACTIVO = "Activo";
     public static final String FINALIZADO = "Finalizado";
@@ -44,7 +42,7 @@ public abstract class Plan {
         this.estado = PENDIENTE_DE_PAGO;
     }
 
-    /** Revisa el formato XX-0000: dos caracteres, un guion y cuatro dígitos. */
+    /** Revisa el formato XX-0000(dos caracteres, un guion y cuatro dígitos) */
     private static boolean formatoCodigoValido(String codigo) {
         if (codigo.length() != 7 || codigo.indexOf("-") != 2) {
             return false;
@@ -147,7 +145,7 @@ public abstract class Plan {
         this.estado = estado;
     }
 
-    /** @return posición del estado en ESTADOS, o -1 si no existe. */
+    /** @return posición del estado en ESTADOS */
     private static int posicionEstado(String estado) {
         for (int i = 0; i < ESTADOS.length; i++) {
             if (ESTADOS[i].equals(estado)) {
@@ -222,16 +220,16 @@ public abstract class Plan {
 
     // ------------------------------------------------------------ polimorfismo
 
-    /** @return nombre del tipo de plan ("Plan Libre" o "Plan Clases"). */
+    /** @return nombre del tipo de plan ("Plan Libre" o "Plan Clases") */
     public abstract String getTipo();
 
-    /** @return valor de un mes del plan, según la regla de cada tipo (C2). */
+    /** @return valor de un mes del plan, según la regla de cada tipo ("Plan Libre" o "Plan Clases") */
     public abstract double calcularValorMensual();
 
-    /** @return cantidad máxima de planes sin finalizar que admite este tipo (regla R3). */
+    /** @return cantidad máxima de planes sin finalizar que admite este tipo */
     public abstract int getCapacidadMaxima();
 
-    /** @return valor total del plan: valor mensual por la duración en meses. */
+    /** @return valor total del plan(valor mensual por la duración en meses) */
     public double calcularValorTotal() {
         return calcularValorMensual() * duracionMeses;
     }

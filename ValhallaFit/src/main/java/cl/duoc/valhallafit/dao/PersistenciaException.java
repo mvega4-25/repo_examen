@@ -1,8 +1,8 @@
 package cl.duoc.valhallafit.dao;
 
 /**
- * Error de almacenamiento. Su mensaje indica qué operación no pudo completarse
- * y se muestra en el área de mensajes de la ventana.
+ * Error de almacenamiento (el mensaje indica qué operación no pudo completarse
+ * y se muestra en el área de mensajes de la ventana)
  */
 public class PersistenciaException extends RuntimeException {
 

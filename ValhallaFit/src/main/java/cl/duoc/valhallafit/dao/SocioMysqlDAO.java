@@ -13,7 +13,7 @@ import java.util.Optional;
 
 /**
  * Implementación del DAO de socios sobre MySQL.
- * Todas las sentencias son parametrizadas y los recursos se cierran con try-with-resources.
+ * Todas las sentencias son parametrizadas y todos los recursos se cierran con un try-with-resources.
  */
 public class SocioMysqlDAO implements SocioDAO {
 

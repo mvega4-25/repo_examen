@@ -3,7 +3,7 @@ package cl.duoc.valhallafit.model;
 import java.time.LocalDate;
 
 /**
- * Contrato común de los planes que se pueden renovar (C3).
+ * Contrato común de los planes que se pueden renovar
  * Lo implementan PlanLibre y PlanClases.
  */
 public interface Renovable {

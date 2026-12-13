@@ -31,10 +31,10 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Controlador de la vista única: formulario para registrar o editar planes, tabla de planes,
- * búsqueda en tiempo real, filtro por tipo, indicadores y botones de acción.
+ * Controlador de la vista única (formulario para registrar o editar planes, tabla de planes,
+ * búsqueda en tiempo real, filtro por tipo, indicadores y botones de acción)
  * <p>
- * Solo habla con PlanRepository: no tiene SQL ni datos de conexión.
+ * Solo habla con PlanRepository
  */
 public class MainController {
 
@@ -43,11 +43,11 @@ public class MainController {
 
     private final PlanRepository repository = new PlanRepository(new PlanMysqlDAO(), new SocioMysqlDAO());
 
-    /** Todos los planes leídos de la base de datos (colección observable que respalda la tabla). */
+    /** Todos los planes leídos de la base de datos */
     private final ObservableList<Plan> planes = FXCollections.observableArrayList();
-    /** Vista filtrada de la lista anterior: aplica la búsqueda y el filtro por tipo. */
+    /** Vista filtrada de la lista anterior (planes) */
     private FilteredList<Plan> planesFiltrados;
-    /** Plan que se está editando en el formulario; null cuando el formulario registra uno nuevo. */
+    /** Plan que se está editando en el formulario */
     private Plan original;
 
     @FXML private TextField txtBuscar;
@@ -60,7 +60,7 @@ public class MainController {
     @FXML private TableColumn<Plan, String> colEstado;
     @FXML private TableColumn<Plan, String> colValor;
 
-    // Formulario (lado izquierdo de la vista)
+
     @FXML private Label lblTitulo;
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigo;
@@ -130,7 +130,7 @@ public class MainController {
         cbDisciplina.setItems(FXCollections.observableArrayList(PlanClases.DISCIPLINAS));
         dpFechaInicio.setEditable(false);
         dpFechaInicio.setValue(LocalDate.now());
-        // RF6: al elegir el tipo, solo quedan habilitados los datos propios de ese tipo.
+
         cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
         chkSocioNuevo.selectedProperty().addListener((obs, anterior, actual) -> actualizarCamposSocio());
         actualizarCamposPorTipo();
@@ -257,7 +257,7 @@ public class MainController {
 
     // ---------------------------------------------------------------- apoyo
 
-    /** Vuelve a leer los planes desde la base de datos y actualiza la tabla y los indicadores. */
+    /** Vuelve a leer los planes desde la base de datos y actualiza la tabla y los indicadores */
     private void cargarTabla() {
         try {
             repository.cargar();
@@ -269,7 +269,7 @@ public class MainController {
         actualizarIndicadores();
     }
 
-    /** Indicador permanente: cantidad de planes registrados y suma de su valor total. */
+    /** Indicador permanente (cantidad de planes registrados y la suma de su valor total) */
     private void actualizarIndicadores() {
         double suma = 0;
         for (Plan plan : planes) {
@@ -279,7 +279,7 @@ public class MainController {
         lblSumaValores.setText(formatearPesos(suma));
     }
 
-    /** Combina la búsqueda de texto con el filtro por tipo: la tabla muestra solo lo que cumple ambos. */
+    /** Combina la búsqueda de texto con el filtro por tipo */
     private void aplicarFiltro() {
         String texto = normalizar(txtBuscar.getText());
         String tipo = cbFiltroTipo.getValue();
@@ -301,7 +301,7 @@ public class MainController {
                 || normalizar(plan.getSocio().getNombreCompleto()).contains(texto);
     }
 
-    /** Pasa a minúsculas para que la búsqueda no distinga mayúsculas de minúsculas. */
+    /** Pasa a minúsculas para que la búsqueda no distinga mayúsculas de minúsculas */
     private String normalizar(String texto) {
         if (texto == null) {
             return "";
@@ -327,10 +327,10 @@ public class MainController {
         lblTitulo.setText("Editar plan " + plan.getCodigo());
         btnRegistrar.setText("Guardar cambios");
 
-        cbTipo.setValue(plan.getTipo());   // primero el tipo: habilita sus campos propios
+        cbTipo.setValue(plan.getTipo());
         cbTipo.setDisable(true);
         txtCodigo.setText(plan.getCodigo());
-        txtCodigo.setDisable(true);        // RF4: el identificador no es editable
+        txtCodigo.setDisable(true);
         dpFechaInicio.setValue(plan.getFechaInicio());
         txtDuracion.setText(String.valueOf(plan.getDuracionMeses()));
         lblEstado.setText(plan.getEstado());
@@ -371,7 +371,7 @@ public class MainController {
         actualizarCamposSocio();
     }
 
-    /** Lee el formulario y crea el plan del tipo elegido. Los modelos validan cada dato. */
+    /** Lee el formulario y crea el plan del tipo elegido */
     private Plan construirPlan() {
         String tipo = cbTipo.getValue();
         if (tipo == null) {
@@ -390,7 +390,7 @@ public class MainController {
         return new PlanClases(codigo, fechaInicio, duracion, socio, cbDisciplina.getValue(), clases);
     }
 
-    /** Devuelve el socio elegido de la lista o crea uno nuevo con los datos escritos (RF1). */
+    /** Devuelve el socio elegido de la lista o crea uno nuevo con los datos escritos */
     private Socio obtenerSocio() {
         if (!chkSocioNuevo.isSelected()) {
             Socio elegido = cbSocio.getValue();
@@ -445,7 +445,7 @@ public class MainController {
         }
     }
 
-    /** Alterna entre elegir un socio existente y escribir los datos de uno nuevo. */
+    /** Alterna entre elegir un socio existente y escribir los datos de uno nuevo */
     private void actualizarCamposSocio() {
         boolean nuevo = chkSocioNuevo.isSelected();
         cbSocio.setDisable(nuevo);

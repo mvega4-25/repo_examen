@@ -2,8 +2,8 @@ package cl.duoc.valhallafit.model;
 
 
 /**
- * Socio del gimnasio (C4). Un socio puede tener varios planes; cada plan pertenece a un solo socio.
- * Todos los datos son ficticios.
+ * Socio del gimnasio. Un socio puede tener varios planes; cada plan pertenece a un solo socio.
+ * Todos los datos son ficticios por si acaso
  */
 public class Socio {
 
@@ -24,7 +24,7 @@ public class Socio {
         return rut;
     }
 
-    /** Acepta el RUT con o sin puntos; lo guarda sin puntos y con la K en mayúscula. */
+    /** Acepta el RUT con o sin puntos */
     public final void setRut(String rut) {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT no puede estar vacío.");
