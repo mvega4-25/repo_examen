@@ -16,7 +16,7 @@
     </properties>
 
     <dependencies>
-        <!-- Interfaz gráfica -->
+
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
